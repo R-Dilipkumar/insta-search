@@ -1,0 +1,26 @@
+[project]
+name = "insta-search"
+version = "0.1.0"
+description = "Lets Claude read Instagram reels (caption, speech and chosen frames) over MCP and write cited research notes"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp==2.3.0",
+    "yt-dlp==2026.11.23",
+    "faster-whisper==1.2.1",
+    "ctranslate2==4.9.1",
+    "av==19.0.2",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+]
+
+[project.scripts]
+insta-search = "insta_search.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/insta_search"]
