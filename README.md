@@ -2,12 +2,13 @@
 
 **Let Claude read Instagram reels for you: the caption, what's said, and only the frames that matter, then write checked notes you can build from.**
 
+[![Release](https://img.shields.io/github/v/release/R-Dilipkumar/insta-search)](https://github.com/R-Dilipkumar/insta-search/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
-![Status](https://img.shields.io/badge/status-v0.1%20not%20released-orange)
+![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)
 
-> **Status:** v0.1 built and tested with a real MCP client on real reels. Not yet tried inside Claude Code, not released. Research and design: [docs/research.md](docs/research.md).
+> **Status:** v0.1.0, an early release. Tested with a real MCP client on real reels, and used inside Claude Code to research the redesign of [my portfolio](https://r-dilipkumar.github.io/). Research and design: [research page](https://r-dilipkumar.github.io/insta-search/research.html).
 
 ## Features
 
@@ -21,7 +22,7 @@ Planned: photo and carousel posts, finding reels on a topic, and remembering whi
 
 ## Setup
 
-Needs Windows, [Python 3.12 or newer](https://www.python.org/downloads/) (tested on 3.14), [uv](https://docs.astral.sh/uv/) and [ffmpeg](https://www.gyan.dev/ffmpeg/builds/) on PATH (tested on 8.1). Get the code, then in its folder:
+Download the source from the [latest release](https://github.com/R-Dilipkumar/insta-search/releases/latest) (or clone the repo). Needs Windows, [Python 3.12 or newer](https://www.python.org/downloads/) (tested on 3.14), [uv](https://docs.astral.sh/uv/) and [ffmpeg](https://www.gyan.dev/ffmpeg/builds/) on PATH (tested on 8.1). Get the code, then in its folder:
 
 ```powershell
 uv sync
