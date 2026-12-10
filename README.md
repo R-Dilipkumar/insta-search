@@ -14,11 +14,14 @@
 
 - **Reads a reel from its link:** creator, date, likes, the caption, and the speech as timed text. The speech is turned into text on your own PC (Whisper), for every reel, because captions often leave things out.
 - **Sees only what it needs:** one overview image of every scene change with its time, then strips of 1-16 frames from any stretch of seconds, each frame labelled with its time. Claude asks for frames only when the content needs them: a UI effect, motion, "as you can see", or no speech.
-- **Writes `research/instagram-research.md`** in the project you're working on: what each reel teaches, checked on the web (confirmed, corrected or not found, with sources), how each effect behaves and looks, the effort, and a build prompt an AI can build from. An "Instagram only" mode skips the web checks.
+- **Writes `research/instagram-research.md`** in the project you're working on: what each reel teaches, checked on the web (confirmed, corrected or not found, with sources), how each effect behaves and looks, the effort, and a build spec an AI can build from. An "Instagram only" mode skips the web checks.
+- **Adapts instead of rejecting:** an effect shown in Webflow, Framer or GSAP isn't dropped for that. Each idea is marked direct-fit, adapt-mechanic (rebuilt in your project's own stack and design tokens) or skip, and a skip always names the real conflict.
+- **Builds only what you pick:** then checks it in a browser (no console errors, phone and desktop widths, reduced motion) against the reel's frames, and shows you the diff before anything goes live.
 - **Saved collections:** Claude opens the collection in a browser you're logged in to, copies the reel links, then reads each reel logged out.
+- **Finding reels on a topic:** with no links, Claude searches DuckDuckGo for `site:instagram.com/reel` in a browser (no login) and collects the reel links. Instagram's own search in your logged-in browser is opt-in (see Good to know), and a paid Instagram search MCP (such as Apify) is used only if you installed one and say yes.
 - **Cached:** each reel is downloaded and transcribed once; reading it again is instant.
 
-Planned: photo and carousel posts, finding reels on a topic, and remembering which saves were already read (v0.2); searching everything read so far (v0.3).
+Planned: photo and carousel posts, topic search without a browser (Brave Search API), remembering which saves were already read, and searching everything read so far.
 
 ## Setup
 
@@ -35,8 +38,10 @@ claude mcp add --scope user insta-search -- C:\path\to\insta-search\.venv\Script
 ```
 
 ```powershell
-Copy-Item -Recurse skills\instagram-research $env:USERPROFILE\.claude\skills\
+Copy-Item -Recurse -Force skills\instagram-research $env:USERPROFILE\.claude\skills\
 ```
+
+Run the same copy again after updating the code; it replaces the old skill files.
 
 ## Use
 
@@ -65,17 +70,17 @@ A small Python program runs on your PC. It fetches a public reel logged out with
 
 ## Good to know
 
-- **What leaves your PC:** the tool talks only to Instagram (to fetch the reel) and, the first time, to Hugging Face (to download the Whisper `small` model, about 460 MB). The speech never leaves your PC as sound. Claude gets the text and the images it asks for, and web checks use Claude's own web search.
+- **What leaves your PC:** the tool talks only to Instagram (to fetch the reel) and, the first time, to Hugging Face (to download the Whisper `small` model, about 460 MB). The speech never leaves your PC as sound. Claude gets the text and the images it asks for, and web checks use Claude's own web search. For a topic search, the topic words go to DuckDuckGo (or to Instagram, if you turn on its search).
 - **Disk:** videos are kept in `%LOCALAPPDATA%\insta-search` (about 5 MB for a 35-second reel) until you delete the folder. There's no size limit yet.
 - Only public reels from professional (creator or business) accounts can be read without logging in. Photo posts aren't read yet.
 - Whisper can mishear names ("Poor scroll" for "Pour scroll"); the routine prefers the spelling shown on screen.
 - Instagram limits anonymous requests, so heavy use will hit a wall. Not tested at volume yet.
-- Instagram's terms forbid automated collection without permission. The tool stays logged out (for a saved collection, Claude only reads the collection page in your own browser) and is meant for personal research. Don't re-post creators' videos or frames.
+- Instagram's terms forbid automated collection without permission. The tool stays logged out (for a saved collection, Claude only reads the collection page in your own browser) and is meant for personal research. Instagram's own search needs a logged-in browser, so it's off unless you ask for it; use a spare account, since scripted use can get an account limited. Don't re-post creators' videos or frames.
 
 ## For developers
 
 - `src/insta_search/`: the engine (`reel_source`, `speech`, `frames`, `reader`), the MCP server (`server.py`) and the command line (`cli.py`).
-- `skills/instagram-research/SKILL.md`: the routine Claude follows.
+- `skills/instagram-research/`: the routine Claude follows (`SKILL.md`), the research file layout (`references/output-template.md`) and the link collector it runs in the browser (`scripts/collect-links.js`).
 - `.venv\Scripts\python tests\smoke_mcp.py <reel link>` starts the server and calls both tools the way Claude does.
 - `spikes/`: the scripts the design was tested with.
 

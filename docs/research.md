@@ -64,6 +64,8 @@ Public posts from professional (creator or business) accounts have been reported
 
 Search tips from the tests: keep only `/reel/<code>` and `/p/<code>` links, check each one still exists, and rank by likes, age and caption match, not by search order. Several query variants per topic (synonyms, "tips", "tutorial", "vs", hashtags) find more.
 
+**Update 2026-12-10 (skill v0.2):** until the API route is built, the skill finds reels on a topic by opening DuckDuckGo in Claude's browser for 2-3 queries (no login) and collecting the reel links with a small script: one query returned 10 reel links. Claude's own web search still returned no reel links, also when limited to instagram.com. Instagram's in-app search works in a logged-in browser at `instagram.com/explore/search/keyword/?q=<query>` (48 links in 4.5 s, every result linked as `/p/<code>`), but stays opt-in because of the account risk. Paid search MCPs: Apify has Instagram reels search actors (about $0.40-3 per 1,000 results; $5 free credit a month); Xpoz covers Instagram (12 credits a query; 500 one-time free credits, then from $16 a month); HasData's Instagram MCP looks up profiles and posts by handle, so it can't search a topic.
+
 ### Instagram's own routes
 
 | Route | What it gives | Catch |
