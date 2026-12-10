@@ -8,7 +8,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)
 
-> **Status:** v0.1.0, an early release. Tested with a real MCP client on real reels, and used inside Claude Code to research the redesign of [my portfolio](https://r-dilipkumar.github.io/). Research and design: [research page](https://r-dilipkumar.github.io/insta-search/research.html).
+> **Status:** v0.2.0, an early release. The skill now also finds reels on a topic and adapts what it finds to your project's own stack. Tested with a real MCP client on real reels, and used inside Claude Code to research the redesign of [my portfolio](https://r-dilipkumar.github.io/). Research and design: [research page](https://r-dilipkumar.github.io/insta-search/research.html).
 
 ## Features
 

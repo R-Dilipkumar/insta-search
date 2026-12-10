@@ -1,6 +1,6 @@
 [project]
 name = "insta-search"
-version = "0.1.0"
+version = "0.2.0"
 description = "Lets Claude read Instagram reels (caption, speech and chosen frames) over MCP and write cited research notes"
 readme = "README.md"
 license = "MIT"
