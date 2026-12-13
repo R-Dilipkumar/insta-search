@@ -1,0 +1,5 @@
+{"data": [
+ {"id": "1", "caption": "Scroll animation with view-timeline, step by step #cssanimation", "permalink": "https://www.instagram.com/reel/GGGGG77777/", "like_count": 4200, "comments_count": 88, "media_type": "VIDEO", "timestamp": "2026-12-01T10:00:00+0000"},
+ {"id": "2", "caption": "A photo about css", "permalink": "https://www.instagram.com/p/HHHHH88888/", "like_count": 50, "comments_count": 1, "media_type": "IMAGE", "timestamp": "2026-11-01T10:00:00+0000"},
+ {"id": "3", "caption": "Carousel #cssanimation", "permalink": "https://www.instagram.com/p/IIIII99999/", "comments_count": 3, "media_type": "CAROUSEL_ALBUM", "timestamp": "2026-11-02T10:00:00+0000"}
+], "paging": {"cursors": {"after": "x"}}}

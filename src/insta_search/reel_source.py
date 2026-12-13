@@ -52,6 +52,16 @@ def fetch_video(code, folder):
     return details_from(info, code), video_path
 
 
+def fetch_comments(code):
+    options = {"quiet": True, "no_warnings": True, "skip_download": True, "getcomments": True}
+    try:
+        with yt_dlp.YoutubeDL(options) as ydl:
+            info = ydl.extract_info(reel_url(code), download=False)
+    except yt_dlp.utils.DownloadError as error:
+        raise ReelUnavailable(reason_for(str(error)), str(error)) from error
+    return info.get("comments") or [], info.get("comment_count")
+
+
 def details_from(info, code):
     upload_date = info.get("upload_date")
     return {

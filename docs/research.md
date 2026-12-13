@@ -66,6 +66,8 @@ Search tips from the tests: keep only `/reel/<code>` and `/p/<code>` links, chec
 
 **Update 2026-12-10 (skill v0.2):** until the API route is built, the skill finds reels on a topic by opening DuckDuckGo in Claude's browser for 2-3 queries (no login) and collecting the reel links with a small script: one query returned 10 reel links. Claude's own web search still returned no reel links, also when limited to instagram.com. Instagram's in-app search works in a logged-in browser at `instagram.com/explore/search/keyword/?q=<query>` (48 links in 4.5 s, every result linked as `/p/<code>`), but stays opt-in because of the account risk. Paid search MCPs: Apify has Instagram reels search actors (about $0.40-3 per 1,000 results; $5 free credit a month); Xpoz covers Instagram (12 credits a query; 500 one-time free credits, then from $16 a month); HasData's Instagram MCP looks up profiles and posts by handle, so it can't search a topic.
 
+**Update 2026-12-14 (reel finder):** free sources only. The Brave Search API now needs a card, so `find_reels` uses Serper (Google results; 2,500 free searches at sign-up, no card; up to 3 searches per find) and returns ranked links only, with no download. Instagram's official Graph API is an opt-in extra with your own Creator account and Meta app: hashtag search (30 different hashtags per rolling 7 days; recent media covers 24 hours; no username comes back) and Business Discovery for a creator watch list (likes, comments, views). Paid search MCPs are not used. Logged out, yt-dlp returns only a preview of about 12 comments per reel.
+
 ### Instagram's own routes
 
 | Route | What it gives | Catch |
@@ -260,7 +262,7 @@ v0.1 keeps each reel in `%LOCALAPPDATA%\insta-search\reels\<code>\` (or the fold
 ## Next steps
 
 1. **v0.1 (one thin path):** `read_reel`, `get_frames` and the skill, used from Claude Code on this PC. Done when pasted reel links give an `instagram-research.md` that read each reel cheapest first (caption and speech always, a strip only when needed), checked it on the web and cites every reel and source. **Built 2026-12-05:** the MCP server, a command line and the skill, tested with a real MCP client on a real reel; not yet run inside Claude Code. Photo posts are skipped (`no_video`).
-2. **v0.2:** photo and carousel posts (caption and images), saved collections through the browser, the library's read status (only new saves), and `find_reels` with the Brave API (needs your sign-up) and ranking.
+2. **v0.2:** photo and carousel posts (caption and images), saved collections through the browser, the library's read status (only new saves), and `find_reels` with Serper's free tier (needs your sign-up) and ranking.
 3. **v0.3:** library search, data-download import, optional OCR index; test Whisper on Hindi and Tamil reels and on the GPU.
 4. **v1.0:** plugin and Claude Desktop setup, README, GitHub release.
 

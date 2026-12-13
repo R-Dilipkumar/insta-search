@@ -1,0 +1,30 @@
+{
+ "searchParameters": {
+  "q": "site:instagram.com/reel css scroll animation tutorial",
+  "type": "search",
+  "num": 10,
+  "engine": "google"
+ },
+ "organic": [
+  {
+   "title": "Modern CSS scroll-driven animation",
+   "link": "https://www.instagram.com/reels/DfDwafPh6XP/?utm_source=ig_web",
+   "displayedLink": "https://www.instagram.com › reels › DfDwafPh6XP",
+   "position": 1
+  },
+  {
+   "title": "Scroll animation tutorial, step by step",
+   "link": "https://www.instagram.com/someone.codes/reel/AAAAA11111/",
+   "displayedLink": "https://www.instagram.com › someone.codes › reel",
+   "snippet": "Comment SCROLL for the link",
+   "date": "Jun 1, 2022",
+   "position": 2
+  },
+  {
+   "title": "Instagram",
+   "link": "https://www.instagram.com/explore/tags/scrollanimation/",
+   "position": 3
+  }
+ ],
+ "credits": 1
+}

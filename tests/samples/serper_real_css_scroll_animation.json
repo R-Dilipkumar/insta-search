@@ -1,0 +1,61 @@
+{
+ "searchParameters": {
+  "q": "site:instagram.com/reel css scroll animation",
+  "type": "search",
+  "num": 10,
+  "engine": "google"
+ },
+ "organic": [
+  {
+   "title": "snap scroll animation with a diagram a made to represent the cycle of ...",
+   "link": "https://www.instagram.com/reel/DfDwafPh6XP/",
+   "displayedLink": "https://www.instagram.com › reel › DfDwafPh6XP",
+   "snippet": "Modern CSS scroll-driven animation. Smooth animated letters 🚀 HTML, CSS & JavaScript … coding demos and amazing CSS animations!",
+   "position": 1
+  },
+  {
+   "title": "**SCROLL. ANIMATE. IMPRESS!**  Bring your website to life with ...",
+   "link": "https://www.instagram.com/reel/DgPpjiJSyPZ/",
+   "displayedLink": "https://www.instagram.com › reel › DgPpjiJSyPZ",
+   "position": 2
+  },
+  {
+   "title": "This bar fills as you scroll - no JavaScript! Use this CSS method instead. Not ...",
+   "link": "https://www.instagram.com/reel/DbV49H8Mc3D/",
+   "displayedLink": "https://www.instagram.com › reel › DbV49H8Mc3D",
+   "position": 3
+  },
+  {
+   "title": "Create fluid scroll effects like Apple with CSS scroll-driven animations ...",
+   "link": "https://www.instagram.com/reel/DPzkUqUjWNl/",
+   "displayedLink": "https://www.instagram.com › reel › DPzkUqUjWNl",
+   "position": 4
+  },
+  {
+   "title": "Scroll. Watch. Code.  Turning a simple scroll into a smooth animation ...",
+   "link": "https://www.instagram.com/reel/DeDtN8PTrsH/",
+   "displayedLink": "https://www.instagram.com › reel › DeDtN8PTrsH",
+   "position": 5
+  },
+  {
+   "title": "Sticky card scroll animation using HTMl & CSS",
+   "link": "https://www.instagram.com/reel/DZSa12CCBSd/",
+   "displayedLink": "https://www.instagram.com › reel › DZSa12CCBSd",
+   "position": 6
+  },
+  {
+   "title": "Here is the overview of different scrolling animations  Often useful ...",
+   "link": "https://www.instagram.com/reel/DeUUULHgWhB/",
+   "displayedLink": "https://www.instagram.com › reel › DeUUULHgWhB",
+   "position": 7
+  },
+  {
+   "title": "CSS scroll animation: stop scrolling, stop the fade. The photo freezes ...",
+   "link": "https://www.instagram.com/reel/Dgj7OBbBdCI/",
+   "displayedLink": "https://www.instagram.com › reel › Dgj7OBbBdCI",
+   "snippet": "Scroll-driven animation ties progress to the scrollbar, not the clock. Pin a section, scrub it through, then release it. In CSS it starts with ...",
+   "position": 8
+  }
+ ],
+ "credits": 1
+}

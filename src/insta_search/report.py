@@ -31,3 +31,37 @@ def strip_text(strip):
         f"Frames of {strip['code']} from {strip['start_s']:.1f} s to {strip['end_s']:.1f} s (reel is {strip['duration_s']} s long), at: {times} s\n"
         f"Saved: {strip['path']} ({width_px}x{height_px} px, {strip['tokens']} tokens)"
     )
+
+
+CAPTION_PREVIEW_CHARS = 220
+
+
+def count_text(count, unit):
+    return f"{count:,} {unit}" if count is not None else None
+
+
+def finds_text(finds):
+    reels = finds["reels"]
+    lines = [f'Reels on "{finds["topic"]}": {len(reels)} shown of {finds["total_found"]} found. Links only: nothing was downloaded.']
+    if finds["already_read_dropped"]:
+        lines.append(f"Already read, left out: {finds['already_read_dropped']} (include_read shows them).")
+    lines += [f"- {note}" for note in finds["notes"]]
+    for number, reel in enumerate(reels, start=1):
+        facts = [
+            f"@{reel['creator']}" if reel["creator"] else None,
+            reel["date"],
+            count_text(reel["likes"], "likes"),
+            count_text(reel["comments"], "comments"),
+            count_text(reel["views"], "views"),
+            f"score {reel['score']}",
+            f"via {', '.join(reel['found_by'])}",
+        ]
+        caption = " ".join(reel["caption"].split())
+        if len(caption) > CAPTION_PREVIEW_CHARS:
+            caption = caption[:CAPTION_PREVIEW_CHARS].rstrip() + "…"
+        lines += ["", f"{number}. {reel['link']} · " + " · ".join(fact for fact in facts if fact), f"   why: {reel['why']}", f"   caption: {caption or '(none)'}"]
+        if reel.get("top_comments"):
+            lines.append(f"   top comments: {' | '.join(reel['top_comments'])}")
+    if not reels:
+        lines += ["", "No reels found. Try other words, or the DuckDuckGo browser route in the instagram-research skill."]
+    return "\n".join(lines)

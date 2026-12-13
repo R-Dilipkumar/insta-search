@@ -21,3 +21,10 @@ def reel_code_from_link(link):
 
 def reel_url(code):
     return f"https://www.instagram.com/reel/{code}/"
+
+
+def canonical_link(link):
+    code = reel_code_from_link(link)
+    path_parts = [part for part in link.split("?")[0].split("#")[0].split("/") if part]
+    kind = "p" if "p" in path_parts or "tv" in path_parts else "reel"
+    return f"https://www.instagram.com/{kind}/{code}/"

@@ -17,6 +17,10 @@ def reel_folder(code):
     return folder
 
 
+def was_read(code):
+    return (library_root() / "reels" / code / "details.json").is_file()
+
+
 def read_json(path):
     if not path.is_file():
         return None

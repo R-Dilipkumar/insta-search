@@ -1,7 +1,7 @@
 ---
 name: instagram-research
 description: Turn Instagram reels into checked, cited research notes and build specs, then build the picks on request. Use when the user shares Instagram reel or post links or a saved collection, asks to find reels on a topic, or wants to learn, extract, adapt or build UI effects, design patterns, tools or workflows from reels into a site or app, for example "pick some UI designs from these reels and use them on my website". Not for writing captions, posting or scheduling content, or auditing the user's own Instagram account or analytics.
-compatibility: Needs the insta-search MCP server (read_reel and get_frames) and web search. Optional - a browser tool (the desktop app's built-in browser or Claude in Chrome) for topic search pages and saved collections, and a paid Instagram search MCP such as Apify.
+compatibility: Needs the insta-search MCP server (find_reels, read_reel and get_frames) and web search. Optional - a browser tool (the desktop app's built-in browser or Claude in Chrome) for topic search pages and saved collections. No paid services.
 metadata:
   version: "0.2"
 ---
@@ -11,6 +11,7 @@ metadata:
 Find and read reels cheapest first, check what they claim, and write one research file that a person or an AI can build from. Build nothing until the user picks.
 
 Tools from the `insta-search` MCP server:
+- `find_reels(topic, limit, include_read, hashtags, creators, comments)`: ranked candidate links on a topic, links only (no download): caption text or Google's title and snippet, hashtags, and creator, date and counts only when a source has them (Google results don't), with a one-line reason for each rank. Leaves out reels already read unless `include_read: true`.
 - `read_reel(link, overview)`: creator, date, likes, length, caption and the timed speech (Whisper, run on this PC). `overview: true` adds one image of every scene change with its time.
 - `get_frames(link, start_s, end_s, count)`: one strip of `count` frames (1-16, default 12) spread from `start_s` to `end_s`, each labelled with its time. The strip is also saved as a file; its path comes back.
 
@@ -18,7 +19,7 @@ Modes: **Instagram + web research** (default) or **Instagram only** (the user sa
 
 ## 0. Preflight (before reading any reel)
 
-1. **Tools.** Check that `read_reel` and `get_frames` are available. MCP tools can load late or be deferred: search for them (ToolSearch, "insta-search") before deciding they're missing. If they're missing, stop and tell the user to set up insta-search (its README, "Setup"; `claude mcp get insta-search` shows whether it's connected) and to start a new session. Don't improvise with curl, yt-dlp or page scraping.
+1. **Tools.** Check that `find_reels`, `read_reel` and `get_frames` are available. MCP tools can load late or be deferred: search for them (ToolSearch, "insta-search") before deciding they're missing. If they're missing, stop and tell the user to set up insta-search (its README, "Setup"; `claude mcp get insta-search` shows whether it's connected) and to start a new session. Don't improvise with curl, yt-dlp or page scraping.
 2. **Target project.** If the research is for an existing site or app, read it first and write a short **Target project profile**: stack and build (`package.json`, framework, bundler, or plain HTML), entry files, design tokens (CSS variables, Tailwind theme), fonts, colour palette, animation and 3D libraries already loaded, layout (main sections, fixed or sticky parts, stacking contexts) and limits (performance budget, reduced-motion choices, what must stay readable). Note what's absent too ("no build step", "no animation library").
 3. **Past runs.** If the research file exists (step 6), list the reel codes it already covers and skip those unless the user asks to re-read them. Add to that file instead of starting a new one.
 4. **Frames and git.** If the project is a git repo, run `git check-ignore -q research/frames/x.jpg`. If frames would not be ignored, tell the user before saving any and suggest adding `research/frames/` to `.gitignore`: frames are the creators' work and must not be published.
@@ -30,11 +31,13 @@ Write every link as `https://www.instagram.com/reel/<CODE>/` or `https://www.ins
 **A. Pasted links.** Normalize them and go to step 2.
 
 **B. A topic instead of links.** Try these in order; stop once you have 8-15 good candidates.
-1. **An Instagram search MCP, if one is installed** (for example an Apify Instagram reels search actor, or Xpoz). These cost money: before the first call in a session, name the tool and its rough price and wait for a yes. Take the top 10-15 reels.
+1. **`find_reels(topic)` first.** It searches Google through Serper (the user's free key, up to 3 searches a call) and returns links only, ranked. Read its notes: if a source isn't set up or stopped (out of free searches, rate limited), tell the user in one line and go to step 2. Pass `hashtags` only when the user asks for Instagram hashtag search (each new hashtag uses 1 of Meta's 30 per 7 days, so never guess them), and `creators: true` when they keep a watch list. `comments: true` adds a logged-out preview of the most-liked comments for the top 5 (5 extra Instagram requests): use it when captions hold the link back ("comment X for the link"). The ranking is a start: still pick by topic and apply the batch cap.
 2. **DuckDuckGo in a browser tool, no login.** Claude's own web search returns no reel links (tested 2026-12-04 and 2026-12-10), so open `https://duckduckgo.com/?q=site%3Ainstagram.com%2Freel+<topic+words>` and run the link collector there (below); one query gave 10 reel links (2026-12-10). Try 2-3 variants: the effect's name, the technique ("css", "three.js", "gsap"), "tutorial", a likely hashtag. If a bot check appears, stop and tell the user; never solve it.
 3. **Instagram's own search, only if the user opts in.** It needs a logged-in browser, and scripted use of a logged-in account breaks Instagram's terms and can get the account limited or banned: suggest a spare account, and let the user log in. Open `https://www.instagram.com/explore/search/keyword/?q=<URL-encoded query>` (`%23` for a hashtag), collect the top 15-20, and leave. Read only. (Tested 2026-12-10: 48 links in 4.5 s; logged out it sends you to the login page.)
 4. **Meta AI, only if the user asks for it,** to suggest creators or links. Check every link with `read_reel`; never take code, timings or CSS from it.
 5. **Otherwise** ask the user to paste links (sharing from the phone always works).
+
+Paid Instagram search MCPs and APIs (Apify, Xpoz, paid search APIs) are not used.
 
 **C. A saved collection.** Open it in a browser the user is logged in to (the built-in browser, or Claude in Chrome if they prefer). If Instagram shows a login page, ask the user to log in; never type a password. Read only: never like, save, unsave, follow or comment. Collect the links with the collector.
 
@@ -108,5 +111,5 @@ When building:
 
 - Personal research: never re-post the videos or frames.
 - Never log in for the user or type passwords. Never like, follow, save, unsave or comment.
-- Paid tools: ask before the first call in a session.
+- No paid tools or services.
 - Cost: caption and speech are a few hundred tokens per reel; a strip is about 2,400-4,800 tokens.
