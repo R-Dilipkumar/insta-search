@@ -3,7 +3,7 @@ name: instagram-research
 description: Turn Instagram reels into checked, cited research notes and build specs, then build the picks on request. Use when the user shares Instagram reel or post links or a saved collection, asks to find reels on a topic, or wants to learn, extract, adapt or build UI effects, design patterns, tools or workflows from reels into a site or app, for example "pick some UI designs from these reels and use them on my website". Not for writing captions, posting or scheduling content, or auditing the user's own Instagram account or analytics.
 compatibility: Needs the insta-search MCP server (find_reels, read_reel and get_frames) and web search. Optional - a browser tool (the desktop app's built-in browser or Claude in Chrome) for topic search pages and saved collections. No paid services.
 metadata:
-  version: "0.2"
+  version: "0.3"
 ---
 
 # Instagram research

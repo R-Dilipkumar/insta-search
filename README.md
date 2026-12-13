@@ -7,7 +7,7 @@
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Windows](https://img.shields.io/badge/platform-Windows-lightgrey)
 
-**Status:** v0.2.0 is the latest release. The reel finder (`find_reels`) is new on `main` and not in a release yet. Reading is tested on real reels with a real MCP client; the finder is tested with one live Google search; the Instagram Graph API options are not tested. Research and design: [research page](https://r-dilipkumar.github.io/insta-search/research.html).
+**Status:** v0.3.0, an early release; the reel finder (`find_reels`) is new in it. Reading is tested on real reels with a real MCP client; the finder is tested with one live Google search; the Instagram Graph API options are not tested. Research and design: [research page](https://r-dilipkumar.github.io/insta-search/research.html).
 
 You ask Claude something like *"pick some UI designs from these reels and use them on my website"*. Claude finds or takes the reels, reads each one on your PC, looks at frames only where it needs to, checks the claims on the web, and writes `research/instagram-research.md` in your project. It builds nothing until you pick.
 
